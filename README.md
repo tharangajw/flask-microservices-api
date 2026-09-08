@@ -68,12 +68,13 @@ flask-microservices-api/
 ├── .github/workflows/ci.yml
 ├── .env.example
 ├── docker-compose.yml
-├── requirements.txt
 ├── requirements-dev.txt
 └── README.md
 ```
 
 ## Локальный запуск
+
+Используйте Python 3.12. Все команды выполняются из корня репозитория.
 
 ```bash
 git clone https://github.com/nikamurkaa/flask-microservices-api.git
@@ -92,6 +93,7 @@ python -m services.user_service.run
 Во втором терминале:
 
 ```powershell
+.\.venv\Scripts\Activate.ps1
 $env:USER_SERVICE_URL="http://127.0.0.1:5001"
 python -m services.order_service.run
 ```
@@ -107,6 +109,7 @@ python -m services.user_service.run
 Во втором терминале:
 
 ```bash
+source .venv/bin/activate
 export USER_SERVICE_URL="http://127.0.0.1:5001"
 python -m services.order_service.run
 ```
@@ -145,3 +148,6 @@ Postman: [`postman/`](postman/).
 ## Автор
 
 [Николь Журбенко](https://github.com/nikamurkaa)
+
+Остановить локальные сервисы: `Ctrl+C` в каждом терминале.
+Остановить контейнеры: `docker compose down`.
