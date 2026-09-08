@@ -41,6 +41,20 @@ Client
 
 `order-service` не создаёт заказ для неизвестного пользователя и возвращает понятную ошибку, если `user-service` временно недоступен.
 
+## Демонстрация взаимодействия сервисов
+
+### Создание заказа
+
+При создании заказа `order-service` обращается к `user-service` по HTTP, проверяет существование пользователя и дополняет результат его данными.
+
+![Flask Microservices API — successful service-to-service request](docs/assets/flask-microservices-order-created.png)
+
+### Обработка недоступности зависимого сервиса
+
+Если `user-service` недоступен, `order-service` не создаёт заказ и возвращает контролируемую ошибку `503 Service Unavailable`.
+
+![Flask Microservices API — dependency unavailable](docs/assets/flask-microservices-service-unavailable.png)
+
 ## Структура
 
 ```text
