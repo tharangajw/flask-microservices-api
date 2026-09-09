@@ -1,23 +1,25 @@
+**English** | [Русский](README.ru.md)
+
 # Flask Microservices API
 
-**Flask Microservices API** — учебный backend-проект из двух Flask-сервисов: пользователей и заказов.
+**Flask Microservices API** is an educational backend project with two Flask services: users and orders.
 
-Проект показывает базовый service-to-service flow: перед созданием заказа `order-service` обращается к `user-service` по HTTP и проверяет существование пользователя. Отдельно обрабатывается ситуация недоступности зависимого сервиса.
+The project demonstrates a basic service-to-service flow: before creating an order, `order-service` calls `user-service` over HTTP to verify that the user exists. Dependency unavailability is handled separately.
 
-## Что демонстрирует проект
+## Skills demonstrated
 
-- декомпозицию backend на два независимых сервиса;
-- REST API на Flask;
-- межсервисное HTTP-взаимодействие через Requests;
-- валидацию входных данных;
-- единый JSON-формат ошибок;
-- обработку `user-service` unavailable;
-- OpenAPI и Postman;
+- decomposing a backend into two independent services;
+- REST APIs with Flask;
+- service-to-service HTTP communication with Requests;
+- input validation;
+- a consistent JSON error format;
+- handling an unavailable `user-service`;
+- OpenAPI and Postman;
 - Docker Compose;
 - pytest;
 - GitHub Actions CI.
 
-## Стек
+## Tech stack
 
 - Python
 - Flask
@@ -28,7 +30,7 @@
 - Postman
 - GitHub Actions
 
-## Архитектура
+## Architecture
 
 ```text
 Client
@@ -39,23 +41,23 @@ Client
   └──────────────► order-service
 ```
 
-`order-service` не создаёт заказ для неизвестного пользователя и возвращает понятную ошибку, если `user-service` временно недоступен.
+`order-service` does not create orders for unknown users and returns a clear error when `user-service` is temporarily unavailable.
 
-## Демонстрация взаимодействия сервисов
+## Service interaction demonstration
 
-### Создание заказа
+### Creating an order
 
-При создании заказа `order-service` обращается к `user-service` по HTTP, проверяет существование пользователя и дополняет результат его данными.
+When creating an order, `order-service` calls `user-service` over HTTP, verifies that the user exists, and enriches the result with their data.
 
 ![Flask Microservices API — successful service-to-service request](docs/assets/flask-microservices-order-created.png)
 
-### Обработка недоступности зависимого сервиса
+### Handling an unavailable dependency
 
-Если `user-service` недоступен, `order-service` не создаёт заказ и возвращает контролируемую ошибку `503 Service Unavailable`.
+If `user-service` is unavailable, `order-service` does not create the order and returns a controlled `503 Service Unavailable` error.
 
 ![Flask Microservices API — dependency unavailable](docs/assets/flask-microservices-service-unavailable.png)
 
-## Структура
+## Structure
 
 ```text
 flask-microservices-api/
@@ -72,9 +74,9 @@ flask-microservices-api/
 └── README.md
 ```
 
-## Локальный запуск
+## Local setup
 
-Используйте Python 3.12. Все команды выполняются из корня репозитория.
+Use Python 3.12. Run all commands from the repository root.
 
 ```bash
 git clone https://github.com/nikamurkaa/flask-microservices-api.git
@@ -90,7 +92,7 @@ pip install -r requirements-dev.txt
 python -m services.user_service.run
 ```
 
-Во втором терминале:
+In the second terminal:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -106,7 +108,7 @@ pip install -r requirements-dev.txt
 python -m services.user_service.run
 ```
 
-Во втором терминале:
+In the second terminal:
 
 ```bash
 source .venv/bin/activate
@@ -114,14 +116,14 @@ export USER_SERVICE_URL="http://127.0.0.1:5001"
 python -m services.order_service.run
 ```
 
-По умолчанию:
+Default addresses:
 
 ```text
 user-service:  http://127.0.0.1:5001
 order-service: http://127.0.0.1:5002
 ```
 
-Остановите каждый локальный сервис сочетанием `Ctrl+C` в соответствующем терминале.
+Stop each local service with `Ctrl+C` in its terminal.
 
 ## Docker Compose
 
@@ -129,26 +131,26 @@ order-service: http://127.0.0.1:5002
 docker compose up --build
 ```
 
-Остановка контейнеров: `docker compose down`.
+Stop the containers: `docker compose down`.
 
-## Проверка
+## Verification
 
 ```bash
 pytest
 ```
 
-Архитектурные заметки: [`docs/architecture.md`](docs/architecture.md).  
+Architecture notes: [`docs/architecture.md`](docs/architecture.md).  
 OpenAPI: [`docs/openapi.yaml`](docs/openapi.yaml).  
 Postman: [`postman/`](postman/).
 
 ## CI
 
-`.github/workflows/ci.yml` запускает автоматические проверки. GitHub Actions workflow проекта запускался успешно.
+`.github/workflows/ci.yml` runs automated checks. The project's GitHub Actions workflow has run successfully.
 
-## Статус
+## Status
 
-Проект завершён. Основные технические акценты — **Flask, REST API, service-to-service communication, testing и containerization**.
+The project is complete. Its main technical focus is **Flask, REST API, service-to-service communication, testing, and containerization**.
 
-## Автор
+## Author
 
-[Николь Журбенко](https://github.com/nikamurkaa)
+[Nicole Zhurbenko](https://github.com/nikamurkaa)
