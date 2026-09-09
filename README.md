@@ -121,11 +121,15 @@ user-service:  http://127.0.0.1:5001
 order-service: http://127.0.0.1:5002
 ```
 
+Остановите каждый локальный сервис сочетанием `Ctrl+C` в соответствующем терминале.
+
 ## Docker Compose
 
 ```bash
 docker compose up --build
 ```
+
+Остановка контейнеров: `docker compose down`.
 
 ## Проверка
 
@@ -148,6 +152,3 @@ Postman: [`postman/`](postman/).
 ## Автор
 
 [Николь Журбенко](https://github.com/nikamurkaa)
-
-Остановить локальные сервисы: `Ctrl+C` в каждом терминале.
-Остановить контейнеры: `docker compose down`.
