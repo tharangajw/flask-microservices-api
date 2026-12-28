@@ -26,7 +26,7 @@ def get_request_timeout() -> float:
 
     return timeout if timeout > 0 else DEFAULT_REQUEST_TIMEOUT
 
-
+#functionto
 def fetch_user(user_id: int) -> dict[str, Any]:
     url = f"{get_user_service_url()}/users/{user_id}"
 
